@@ -34,7 +34,7 @@ Sistema completo de **Internet das Coisas (IoT)** para monitoramento microclimá
 
 Estufas de cultivo frequentemente estão afastadas de pontos de acesso Wi-Fi. Para contornar essa limitação e garantir alta confiabilidade, o **SmartGreenhouse LoRa** organiza a solução em três camadas:
 
-1. **Nó Estufa — ESP 1 (ESP32-S3 Heltec WiFi LoRa 32 V3 — Remoto):** Instalado na estufa sem necessidade de internet local. Realiza a leitura contínua de **luminosidade (LDR no GPIO 4)** e **temperatura e umidade do ar (DHT11 no GPIO 5)**, exibe o diagnóstico no **Display OLED SSD1306 integrado**, controla o ângulo da **persiana via 1 servomotor (GPIO 6)**, aciona **1 Módulo Relé de 4 Canais 5V (nos GPIOs 47, 48, 33 e 34)** (Ventoinha 5V de exaustão, iluminação de cultivo, bomba de irrigação e aquecedor) e sinaliza status localmente (**LEDs Verde/Vermelho com resistores de 1 kΩ e Buzzer**). Transmite telemetria via **LoRa 915 MHz** a cada 5s (e imediatamente após executar qualquer comando recebido do ESP 2) e mantém controle autônomo local (*fail-safe*).
+1. **Nó Estufa — ESP 1 (ESP32-S3 Heltec WiFi LoRa 32 V3 — Remoto):** Instalado na estufa sem necessidade de internet local. Realiza a leitura contínua de **luminosidade (LDR no GPIO 4)** e **temperatura e umidade do ar (DHT11 no GPIO 5)**, exibe o diagnóstico no **Display OLED SSD1306 integrado**, controla o ângulo da **persiana via 1 servomotor (GPIO 6)**, aciona **2 Módulos Relé de 2 Canais 5V (totalizando 4 canais nos GPIOs 47, 48, 33 e 34)** — controlando a **Ventoinha 5V** (`J8`) e os **3 LEDs de carga das saídas dos relés** (`J9` Iluminação, `J10` Irrigação e `J11` Aquecedor) com **GND comum** — e sinaliza status localmente (**LEDs Verde/Vermelho com resistores de 1 kΩ e Buzzer**). Transmite telemetria via **LoRa 915 MHz** a cada 5s (e imediatamente após executar qualquer comando recebido do ESP 2) e mantém controle autônomo local (*fail-safe*).
 2. **Nó Gateway — ESP 2 (ESP32-S3 Heltec WiFi LoRa 32 V3 — Central):** Localizado na sede com conexão Wi-Fi 2.4 GHz. Recebe os pacotes LoRa em 915 MHz vindos do ESP 1 (via transceptor Semtech SX1262), afere a qualidade do enlace de rádio (`RSSI` em dBm e `SNR` em dB) e encaminha os dados simultaneamente para o **Broker MQTT (`broker.emqx.io`)** e via **HTTPS POST para a API Serverless da Vercel (`/api/historico`)**. No sentido inverso, recebe ordens enviadas pelo Site Web ou Node-RED e as transmite imediatamente via **LoRa 915 MHz** para o ESP 1. Conta ainda com portal web local (`Gateway_LoRa_V3` $\rightarrow$ `http://192.168.4.1`) para configuração dinâmica de Wi-Fi/MQTT e suporte a **atualização remota de firmware (ArduinoOTA)**.
 3. **Nuvem, Banco de Dados e Site Web:**
    * **API Serverless Vercel (`api/historico.js`) + Neon PostgreSQL:** Cria automaticamente as tabelas `historico_estufa` e `comandos_estufa`, armazena a série temporal completa de leituras/estados e enfileira comandos remotos para o Gateway.
@@ -52,7 +52,7 @@ flowchart LR
         LDR["Sensor LDR (GPIO 4)"] --> ESP_EST["ESP32-S3 Heltec V3\n+ OLED SSD1306"]
         DHT["Sensor DHT11 (GPIO 5)"] --> ESP_EST
         ESP_EST --> SERVO["1x Servomotor\n(Persiana 0°–180° - GPIO 6)"]
-        ESP_EST --> RELES["1x Módulo Relé 4 Canais (5V)\n(CH1 Ventoinha P47 | CH2 Iluminação P48 |\nCH3 Irrigação P33 | CH4 Aquecedor P34)"]
+        ESP_EST --> RELES["2x Módulos Relé 2 Canais (5V)\n(Mód.1 D1 Ventoinha P47 | Mód.1 D2 LED Cultivo P48 |\nMód.2 D1 LED Irrigação P33 | Mód.2 D2 LED Aquecedor P34)"]
         ESP_EST --> ALARME["LEDs Status + Buzzer (GPIO 40, 41, 42)"]
     end
 
@@ -93,11 +93,11 @@ O Nó Estufa avalia continuamente os sensores a cada ciclo curto (~600 ms para L
   * **Escuro / Tampando o LDR (`Luz < 25%`):** Persiana fecha em **`0°` (Fechada)** para isolamento térmico e **LIGA o Relé 2 (Iluminação de Cultivo)** para suplementação luminosa.
   * **Luz Ambiente Normal (`25% <= Luz <= 75%`):** Persiana abre em **`90°` (Aberta)** para máximo aproveitamento da luz solar e ventilação natural, **DESLIGANDO o Relé 2**.
   * **Sol Muito Forte / Lanterna no LDR (`Luz > 75%`):** Persiana inclina para **`160°` (Sombreamento)** para proteger as plantas contra insolação excessiva e queima de folhas.
-* **Controle do Módulo Relé de 4 Canais 5V (Lado do Pino 47):**
-  * **Canal 1 (`IN1`) — Ventoinha 5V (Exaustor / Refrigeração):** Liga quando `Temperatura > 28 °C` ou `Umidade > 80%`.
-  * **Canal 2 (`IN2`) — Iluminação Artificial (Cultivo):** Liga automaticamente quando `Luz < 25%`.
-  * **Canal 3 (`IN3`) — Bomba de Irrigação / Nebulização:** Liga quando `Umidade < 45%`.
-  * **Canal 4 (`IN4`) — Aquecedor Térmico:** Liga quando `Temperatura < 18 °C`.
+* **Controle dos 2 Módulos Relé de 2 Canais 5V (Lado do Pino 47 — `J2` e `J5` na PCI):**
+  * **Módulo 1 — `D1 / IN1` (`GPIO 47`) — Ventoinha 5V (`J8`):** Liga quando `Temperatura > 28 °C` ou `Umidade > 80%`.
+  * **Módulo 1 — `D2 / IN2` (`GPIO 48`) — LED Iluminação Artificial / Cultivo (`J9`):** Liga automaticamente quando `Luz < 25%`.
+  * **Módulo 2 — `D1 / IN1` (`GPIO 33`) — LED Irrigação / Nebulização (`J10`):** Liga quando `Umidade < 45%`.
+  * **Módulo 2 — `D2 / IN2` (`GPIO 34`) — LED Aquecedor Térmico (`J11`):** Liga quando `Temperatura < 18 °C`.
 * **Alarme Audiovisual Local (Buzzer + LEDs):**
   * **LED Verde (GPIO 41):** Aceso contínuo durante operação normal.
   * **LED Vermelho (GPIO 40) + Buzzer (GPIO 42):** Acionados em caso de emergência climática (`Temperatura >= 35 °C`), forçando a Ventoinha (Relé 1) a ligar e transmitindo status de alerta via LoRa/MQTT.
@@ -126,15 +126,15 @@ O circuito do Nó Estufa foi dimensionado para a placa **Heltec WiFi LoRa 32 V3 
 | **Sensor LDR (Luminosidade)** | `GPIO 4` | Entrada Analógica (ADC1) | Divisor de tensão com resistor de $10\text{ k}\Omega$ para medição de luz (%) |
 | **Sensor DHT11 (Temp. e Umidade)** | `GPIO 5` | Digital One-Wire | Medição de temperatura (°C) e umidade relativa (%) |
 | **Servomotor da Persiana** | `GPIO 6` | Saída PWM (50 Hz) | Controle do ângulo das aletas da persiana ($0^\circ$ a $180^\circ$) |
-| **Relé 4 Canais (`CH1`) — Ventoinha 5V** | `GPIO 47` | Saída Digital | Aciona a **Ventoinha 5V** (Exaustor no contato `NA` do canal 1) |
-| **Relé 4 Canais (`CH2`) — Iluminação** | `GPIO 48` | Saída Digital | Aciona a **Iluminação Artificial** (Cultivo no canal 2) |
-| **Relé 4 Canais (`CH3`) — Irrigação** | `GPIO 33` | Saída Digital | Aciona a **Bomba de Irrigação / Válvula** (canal 3) |
-| **Relé 4 Canais (`CH4`) — Aquecedor** | `GPIO 34` | Saída Digital | Aciona o **Aquecedor Térmico** (canal 4) |
+| **Módulo Relé 1 (`D1 / IN1` — `J2`) — Ventoinha 5V** | `GPIO 47` | Saída Digital | Aciona a **Ventoinha 5V** (borne `J8`, contato `NA1` + `GND` comum) |
+| **Módulo Relé 1 (`D2 / IN2` — `J2`) — LED Iluminação** | `GPIO 48` | Saída Digital | Aciona o **LED de Cultivo** (conector `J9` + `R5 330 Ω`, contato `NA2` + `GND` comum) |
+| **Módulo Relé 2 (`D1 / IN1` — `J5`) — LED Irrigação** | `GPIO 33` | Saída Digital | Aciona o **LED de Irrigação** (conector `J10` + `R6 330 Ω`, contato `NA3` + `GND` comum) |
+| **Módulo Relé 2 (`D2 / IN2` — `J5`) — LED Aquecedor** | `GPIO 34` | Saída Digital | Aciona o **LED de Aquecimento** (conector `J11` + `R7 330 Ω`, contato `NA4` + `GND` comum) |
 | **Buzzer de Alerta** | `GPIO 42` | Saída Digital | Alarme sonoro local de emergência e movimentação |
-| **LED Status Verde** | `GPIO 41` | Saída Digital | Indicação visual de operação normal |
-| **LED Status Vermelho** | `GPIO 40` | Saída Digital | Indicação visual de alarme crítico |
+| **LED Status Verde** | `GPIO 41` | Saída Digital | Indicação visual de operação normal (`R3 1 kΩ`) |
+| **LED Status Vermelho** | `GPIO 40` | Saída Digital | Indicação visual de alarme crítico (`R4 1 kΩ`) |
 
-> **Nota de Alimentação dos 4 Relés e GND Comum:** Os módulos Relé de 5V devem ter `VCC` alimentado em `+5V` e o pino **`GND` obrigatoriamente interligado ao `GND` do ESP32 (Terra Comum)** para que o sinal lógico de `3.3V` seja referenciado corretamente. Na borneira de potência de cada relé, o `+5V` entra no terminal `COM` e o fio positivo da carga (ex.: Ventoinha) sai do terminal **`NA` (Normalmente Aberto)**.
+> **Nota de Alimentação dos 2 Módulos Relé, Cargas e GND Comum:** Na PCI (Rev 3.0), todos os terminais `GND` (Fonte `J1`, `C1`, Heltec `U1` pinos 1 e 19, Relés `J2` e `J5`, Servo `J3`, DHT11 `J4`, LDR `R2`, LEDs status `D1`/`D2`, Buzzer `BZ1`, Ventoinha `J8` e os 3 LEDs de saída `J9`–`J11`) são interligados em **GND comum** via barramento explícito e plano terra contínuo. O conector **`J6` (`5V_COM_Reles`)** alimenta em `+5V` os 4 bornes `COM` dos 2 módulos relé, e o conector **`J7` (`Retorno_NA_Reles`)** recebe os 4 contatos `NA` de volta na placa para acionar a Ventoinha (`J8`) e os 3 LEDs de saída (`J9`–`J11` via `R5`–`R7` de `330 Ω`).
 
 ---
 
@@ -185,7 +185,9 @@ projeto-IOT/
 │   └── historico.js                    # API Serverless Vercel (GET/POST Neon PostgreSQL + Fila de Comandos)
 ├── firmware/
 │   ├── no_estufa_lora/
-│   │   └── no_estufa_lora.ino          # Firmware do ESP 1: Nó Estufa (Heltec V3 + 4 Relés 47/48/33/34 + Servo + Sensores)
+│   │   └── no_estufa_lora.ino          # Firmware do ESP 1: Nó Estufa (versão 4 canais unificados — P47/P48/P33/P34)
+│   ├── no_estufa_lora_2reles/
+│   │   └── no_estufa_lora_2reles.ino   # Firmware do ESP 1: Nó Estufa para 2x Módulos Relé 2 Canais (lógica independente por módulo)
 │   ├── no_gateway_lora_mqtt/
 │   │   └── no_gateway_lora_mqtt.ino    # Firmware do ESP 2: Nó Gateway (Heltec V3 + LoRa <-> MQTT/Vercel + OTA)
 │   └── teste_hardware_lora_wifi_oled/
@@ -201,7 +203,8 @@ projeto-IOT/
 │   └── schema_banco.sql                # Script SQL das tabelas historico_estufa e comandos_estufa
 ├── pci_hardware/
 │   ├── README.md
-│   └── lista_materiais_BOM.md          # Lista de componentes da PCI (2x Módulos Relé Duplos, etc.)
+│   ├── lista_materiais_BOM.md          # Lista de componentes da PCI (2x Módulos Relé 2 Canais, Ventoinha, 3 LEDs, etc.)
+│   └── kicad/                          # Projeto completo KiCad 10 (esquemático, layout PCI, PDFs, SVGs e Gerbers)
 ├── encapsulamento_3d/
 │   └── README.md                       # Modelos 3D (.STL) do encapsulamento
 ├── docs/
@@ -254,7 +257,7 @@ Este repositório conta com automação de governança (`.githooks/` e **GitHub 
      * **`PubSubClient`** (por Nick O'Leary)
 2. **Gravação do Firmware:**
    * Em **Ferramentas $\rightarrow$ Placa**, selecione **`Heltec WiFi LoRa 32(V3)`** (ou `ESP32S3 Dev Module`).
-   * Grave `no_estufa_lora.ino` no **ESP 1 (Estufa)** e `no_gateway_lora_mqtt.ino` no **ESP 2 (Gateway)**.
+   * Grave `no_estufa_lora_2reles.ino` (ou `no_estufa_lora.ino`) no **ESP 1 (Estufa)** e `no_gateway_lora_mqtt.ino` no **ESP 2 (Gateway)**.
 3. **Painéis Web de Validação e Configuração Local na Bancada (`192.168.4.1`):**
    * **ESP 1 (Estufa):** Cria a rede Wi-Fi **`Estufa_LoRa_V3`** (senha: **`12345678`**). Acessando **`http://192.168.4.1`**, é possível testar localmente o servomotor, os 2 módulos Relé duplos (`P47`, `P48`, `P33`, `P34`) e os sensores.
    * **ESP 2 (Gateway):** Cria a rede Wi-Fi **`Gateway_LoRa_V3`** (senha: **`12345678`**). Acessando **`http://192.168.4.1`**, é possível configurar o nome/senha do Wi-Fi 2.4 GHz da bancada, o host do Broker MQTT e a URL da Vercel sem precisar regravar o código.

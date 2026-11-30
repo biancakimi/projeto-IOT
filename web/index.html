@@ -151,7 +151,7 @@
         <div class="card">
           <div class="card-title-row">
             <div>
-              <h3>Módulo relé (4 canais)</h3>
+              <h3>Relés (2 módulos de 2 canais)</h3>
               <p class="card-sub">Acionamento manual alterna o nó para modo Manual</p>
             </div>
             <span class="tag" id="pillLogicaRele">Ativo em HIGH</span>
@@ -161,7 +161,7 @@
             <button class="relay-btn off" id="btnRele0" onclick="alternarRele(0)">
               <div class="relay-info">
                 <strong>Ventoinha / Exaustor</strong>
-                <span class="mono">CH1 · GPIO 47</span>
+                <span class="mono">M1 D1 · GPIO 47</span>
               </div>
               <span class="relay-state" id="stateRele0">OFF</span>
             </button>
@@ -169,23 +169,23 @@
             <button class="relay-btn off" id="btnRele1" onclick="alternarRele(1)">
               <div class="relay-info">
                 <strong>Iluminação de cultivo</strong>
-                <span class="mono">CH2 · GPIO 48</span>
+                <span class="mono">M1 D2 · GPIO 48</span>
               </div>
               <span class="relay-state" id="stateRele1">OFF</span>
             </button>
 
             <button class="relay-btn off" id="btnRele2" onclick="alternarRele(2)">
               <div class="relay-info">
-                <strong>Bomba de irrigação</strong>
-                <span class="mono">CH3 · GPIO 33</span>
+                <strong>Irrigação (LED saída)</strong>
+                <span class="mono">M2 D1 · GPIO 33</span>
               </div>
               <span class="relay-state" id="stateRele2">OFF</span>
             </button>
 
             <button class="relay-btn off" id="btnRele3" onclick="alternarRele(3)">
               <div class="relay-info">
-                <strong>Aquecedor térmico</strong>
-                <span class="mono">CH4 · GPIO 34</span>
+                <strong>Aquecedor (LED saída)</strong>
+                <span class="mono">M2 D2 · GPIO 34</span>
               </div>
               <span class="relay-state" id="stateRele3">OFF</span>
             </button>
