@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-11-30T13:53:59-03:00*%
-%TF.ProjectId,estufa_lora_v3,65737475-6661-45f6-9c6f-72615f76332e,3.0*%
+%TF.CreationDate,2026-11-30T14:26:06-03:00*%
+%TF.ProjectId,estufa_lora_v3,65737475-6661-45f6-9c6f-72615f76332e,3.1*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Legend,Bot*%
 %TF.FilePolarity,Positive*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-11-30 13:53:59*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-11-30 14:26:06*
 %MOMM*%
 %LPD*%
 G01*
