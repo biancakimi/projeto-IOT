@@ -249,19 +249,19 @@
 			)
 		)
 	)
-	(symbol "Modulo_Rele_4_Canais_5V"
+	(symbol "Modulo_Rele_2_Canais_5V"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "J"
-			(at 5.08 13.97 0)
+			(at 5.08 11.43 0)
 			(effects (font (size 1.27 1.27) (bold yes)))
 		)
-		(property "Value" "Modulo_Rele_4_Canais_5V"
-			(at 5.08 11.43 0)
+		(property "Value" "Modulo_Rele_2_Canais_5V"
+			(at 5.08 8.89 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 0 0 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -269,99 +269,67 @@
 			(at 0 0 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(symbol "Modulo_Rele_4_Canais_5V_0_1"
+		(symbol "Modulo_Rele_2_Canais_5V_0_1"
 			(rectangle
-				(start -15.24 10.16)
-				(end 25.40 -7.62)
+				(start -15.24 7.62)
+				(end 22.86 -6.35)
 				(stroke (width 0.254) (type default))
 				(fill (type background))
 			)
 			(polyline
-				(pts (xy 0.00 10.16) (xy 0.00 -7.62))
+				(pts (xy 0.00 7.62) (xy 0.00 -6.35))
 				(stroke (width 0.15) (type dash))
 				(fill (type none))
 			)
-			(text "4 PORTAS / CANAIS"
-				(at 12.70 8.25 0)
-				(effects (font (size 1.15 1.15) (bold yes)))
+			(text "2 CANAIS (COM/NA)"
+				(at 11.43 5.08 0)
+				(effects (font (size 1.1 1.1) (bold yes)))
 			)
 			(rectangle
-				(start 1.27 6.08)
-				(end 24.13 4.08)
+				(start 1.27 3.00)
+				(end 21.59 0.40)
 				(stroke (width 0.15) (type default))
 				(fill (type none))
 			)
-			(text "K4: Aquecedor (COM/NA)"
-				(at 12.70 5.08 0)
+			(text "Canal D2 (IN2)"
+				(at 11.43 1.70 0)
 				(effects (font (size 1.05 1.05)))
 			)
 			(rectangle
-				(start 1.27 3.54)
-				(end 24.13 1.54)
+				(start 1.27 -0.40)
+				(end 21.59 -3.00)
 				(stroke (width 0.15) (type default))
 				(fill (type none))
 			)
-			(text "K3: Irrigacao (COM/NA)"
-				(at 12.70 2.54 0)
-				(effects (font (size 1.05 1.05)))
-			)
-			(rectangle
-				(start 1.27 1.00)
-				(end 24.13 -1.00)
-				(stroke (width 0.15) (type default))
-				(fill (type none))
-			)
-			(text "K1: Ventoinha (COM/NA)"
-				(at 12.70 0.00 0)
-				(effects (font (size 1.05 1.05)))
-			)
-			(rectangle
-				(start 1.27 -1.54)
-				(end 24.13 -3.54)
-				(stroke (width 0.15) (type default))
-				(fill (type none))
-			)
-			(text "K2: Iluminacao (COM/NA)"
-				(at 12.70 -2.54 0)
+			(text "Canal D1 (IN1)"
+				(at 11.43 -1.70 0)
 				(effects (font (size 1.05 1.05)))
 			)
 		)
-		(symbol "Modulo_Rele_4_Canais_5V_1_1"
+		(symbol "Modulo_Rele_2_Canais_5V_1_1"
 			(pin passive line
-				(at -17.78 7.62 0)
+				(at -17.78 5.08 0)
 				(length 2.54)
 				(name "VCC_5V" (effects (font (size 1.27 1.27))))
 				(number "1" (effects (font (size 1.27 1.27))))
 			)
 			(pin input line
-				(at -17.78 5.08 0)
-				(length 2.54)
-				(name "IN4_Aquec" (effects (font (size 1.27 1.27))))
-				(number "2" (effects (font (size 1.27 1.27))))
-			)
-			(pin input line
 				(at -17.78 2.54 0)
 				(length 2.54)
-				(name "IN3_Irrig" (effects (font (size 1.27 1.27))))
-				(number "3" (effects (font (size 1.27 1.27))))
+				(name "IN2_D2" (effects (font (size 1.27 1.27))))
+				(number "2" (effects (font (size 1.27 1.27))))
 			)
 			(pin input line
 				(at -17.78 0.00 0)
 				(length 2.54)
-				(name "IN1_Vent" (effects (font (size 1.27 1.27))))
-				(number "4" (effects (font (size 1.27 1.27))))
-			)
-			(pin input line
-				(at -17.78 -2.54 0)
-				(length 2.54)
-				(name "IN2_Ilum" (effects (font (size 1.27 1.27))))
-				(number "5" (effects (font (size 1.27 1.27))))
+				(name "IN1_D1" (effects (font (size 1.27 1.27))))
+				(number "3" (effects (font (size 1.27 1.27))))
 			)
 			(pin passive line
-				(at -17.78 -5.08 0)
+				(at -17.78 -2.54 0)
 				(length 2.54)
 				(name "GND" (effects (font (size 1.27 1.27))))
-				(number "6" (effects (font (size 1.27 1.27))))
+				(number "4" (effects (font (size 1.27 1.27))))
 			)
 		)
 	)
