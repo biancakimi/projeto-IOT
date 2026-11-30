@@ -1,6 +1,6 @@
 # Lista de Materiais (BOM — Bill of Materials) da PCI
 
-> Este arquivo documenta todos os componentes eletrônicos utilizados no esquemático ([`kicad/estufa_lora_v3.kicad_sch`](kicad/estufa_lora_v3.kicad_sch)) e no layout de face única da **Placa de Circuito Impresso (PCI)** ([`kicad/estufa_lora_v3.kicad_pcb`](kicad/estufa_lora_v3.kicad_pcb) — **Rev 3.0**).
+> Este arquivo documenta todos os componentes eletrônicos utilizados no esquemático ([`kicad/estufa_lora_v3.kicad_sch`](kicad/estufa_lora_v3.kicad_sch)) e no layout de face única da **Placa de Circuito Impresso (PCI)** ([`kicad/estufa_lora_v3.kicad_pcb`](kicad/estufa_lora_v3.kicad_pcb) — **Rev 3.1**).
 
 | Item | Quantidade | Componente / Especificação | Designador no KiCad | Função / Ligação na PCI |
 | :---: | :---: | :--- | :---: | :--- |
@@ -11,7 +11,7 @@
 | 5 | 2 | Barras de Pinos `1x04` (Passo 2.54 mm) — Potência dos Relés (`COM` / `NA`) | `J6`, `J7` | `J6`: fornece `+5V` aos 4 terminais `COM` dos 2 módulos relé; `J7`: recebe os 4 retornos chaveados `NA` (`NA1`–`NA4`) |
 | 6 | 3 | Barras de Pinos `1x02` (Passo 2.54 mm) — Saídas dos 3 LEDs dos Relés | `J9`, `J10`, `J11` | `J9`: **LED Cultivo** (`NA2` + `R5` / `GND`); `J10`: **LED Irrigação** (`NA3` + `R6` / `GND`); `J11`: **LED Aquecedor** (`NA4` + `R7` / `GND`) |
 | 7 | 1 | Servomotor da Persiana (Conector `1x03` 2.54 mm) | `J3` | Alimentado em `+5V` / `GND` comum e controlado via PWM no `GPIO 6` (`SERVO_P6`) |
-| 8 | 1 | Sensor de Temperatura e Umidade DHT11 (Conector `1x03` 2.54 mm) | `J4` | Alimentado em `+3V3` / `GND` comum e ligado direto ao `GPIO 5` (`DHT11_P5`) |
+| 8 | 1 | Sensor de Temperatura e Umidade DHT11 — 4 Pinos (Conector `1x04` 2.54 mm) | `J4` | De baixo para cima: `1: 5V`, `2: GPIO 5 (DHT11_P5)`, `3: Vazio (NC)`, `4: GND` comum |
 | 9 | 1 | Fotoresistor LDR 5mm | `R1` | Ligado entre `+3V3` e o pino analógico `GPIO 4` (`LDR_P4`) |
 | 10 | 1 | Resistor 10 kΩ (1/4 W Axial THT) | `R2` | Divisor de tensão do LDR entre `GPIO 4` (`LDR_P4`) e `GND` comum |
 | 11 | 2 | Resistores 1 kΩ (1/4 W Axial THT) | `R3`, `R4` | Limitadores de corrente dos LEDs de status local (`GPIO 41` e `GPIO 40`) |
