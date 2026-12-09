@@ -3287,63 +3287,21 @@
 	)
 	(wire
 		(pts
-			(xy 177.80 132.08) (xy 170.18 132.08)
-		)
-		(stroke (width 0) (type default))
-		(uuid "90334f83-df17-54e0-831d-4bdff7973c56")
-	)
-	(global_label "5V"
-		(shape input)
-		(at 170.18 132.08 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right)
-		)
-		(uuid "f8f5f64f-2c9d-5fdc-bea7-f6d78f74a2cb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 132.08 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-	)
-	(wire
-		(pts
-			(xy 177.80 134.62) (xy 170.18 134.62)
-		)
-		(stroke (width 0) (type default))
-		(uuid "be55a91e-ee48-59c8-936f-e16324b26917")
-	)
-	(global_label "SERVO_P6"
-		(shape input)
-		(at 170.18 134.62 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right)
-		)
-		(uuid "a5be97b5-c938-56a2-8a2c-e7da889d284e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 134.62 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-	)
-	(wire
-		(pts
-			(xy 177.80 137.16) (xy 172.72 137.16)
+			(xy 177.80 132.08) (xy 152.40 132.08)
 		)
 		(stroke (width 0) (type default))
 		(uuid "bafce9d7-0876-51b4-b2f3-954ae869b860")
 	)
 	(wire
 		(pts
-			(xy 172.72 137.16) (xy 172.72 139.70)
+			(xy 152.40 132.08) (xy 152.40 134.62)
 		)
 		(stroke (width 0) (type default))
 		(uuid "d62fbfe7-2773-5ff0-97fe-530e3c25c3d8")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 172.72 139.70 0)
+		(at 152.40 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3351,19 +3309,19 @@
 		(dnp no)
 		(uuid "482c111e-955d-5888-b1d7-90e42eb99591")
 		(property "Reference" "#PWR06"
-			(at 172.72 146.05 0)
+			(at 152.40 140.97 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "GND"
-			(at 172.72 143.51 0)
+			(at 152.40 138.43 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 172.72 139.70 0)
+			(at 152.40 134.62 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 172.72 139.70 0)
+			(at 152.40 134.62 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(pin "1"
@@ -3376,6 +3334,48 @@
 					(unit 1)
 				)
 			)
+		)
+	)
+	(wire
+		(pts
+			(xy 177.80 134.62) (xy 170.18 134.62)
+		)
+		(stroke (width 0) (type default))
+		(uuid "90334f83-df17-54e0-831d-4bdff7973c56")
+	)
+	(global_label "5V"
+		(shape input)
+		(at 170.18 134.62 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "f8f5f64f-2c9d-5fdc-bea7-f6d78f74a2cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 134.62 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+	)
+	(wire
+		(pts
+			(xy 177.80 137.16) (xy 170.18 137.16)
+		)
+		(stroke (width 0) (type default))
+		(uuid "be55a91e-ee48-59c8-936f-e16324b26917")
+	)
+	(global_label "SERVO_P6"
+		(shape input)
+		(at 170.18 137.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "a5be97b5-c938-56a2-8a2c-e7da889d284e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 170.18 137.16 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 	)
 	(symbol
@@ -4580,7 +4580,7 @@
 			(at 345.44 123.19 0)
 			(effects (font (size 1.27 1.27) (bold yes)))
 		)
-		(property "Value" "330"
+		(property "Value" "1k"
 			(at 345.44 130.81 0)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -4739,7 +4739,7 @@
 			(at 345.44 163.83 0)
 			(effects (font (size 1.27 1.27) (bold yes)))
 		)
-		(property "Value" "330"
+		(property "Value" "1k"
 			(at 345.44 171.45 0)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -4898,7 +4898,7 @@
 			(at 345.44 204.47 0)
 			(effects (font (size 1.27 1.27) (bold yes)))
 		)
-		(property "Value" "330"
+		(property "Value" "1k"
 			(at 345.44 212.09 0)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -5044,7 +5044,7 @@
 			)
 		)
 	)
-	(text "NOTA DE DOCUMENTACAO DE PROJETO (UNIFESP - Internet das Coisas - 2026.2):\n1. Circuito da PCI do No Estufa baseado no Heltec WiFi LoRa 32 V3 (ESP32-S3, 2x18 pinos).\n2. Fonte externa 5V (J1 + C1 100uF) alimenta Heltec V3 (pino 2), 2x Modulos Rele 2 Canais (J2, J5), Servo (J3), DHT11 4P (J4) e barramento 5V COM (J6).\n3. TODOS os terminais GND (Fonte J1, C1, Heltec pinos 1/19, Reles J2/J5, Servo J3, DHT11 J4, LDR R2, LEDs D1/D2, Buzzer BZ1, Ventoinha J8 e 3 LEDs J9-J11) sao interligados em GND COMUM.\n4. Modulos Rele 2 Canais: J2 = Mod.1 (D1 Ventoinha P47, D2 Cultivo P48); J5 = Mod.2 (D1 Irrigacao P33, D2 Aquecedor P34). DHT11 (J4, 4 pinos): 1=5V, 2=GPIO5, 3=NC, 4=GND.\n5. Cargas chaveadas pelos reles: J6 fornece +5V aos bornes COM; J7 recebe os retornos NA; J8 conecta a Ventoinha 5V; J9-J11 (+ R5-R7 330R) conectam os 3 LEDs de saida.\nAutores / Equipe: Projeto Final IoT UNIFESP | Revisao: Rev 3.1 | Data: Novembro/2026"
+	(text "NOTA DE DOCUMENTACAO DE PROJETO (UNIFESP - Internet das Coisas - 2026.2):\n1. Circuito da PCI do No Estufa baseado no Heltec WiFi LoRa 32 V3 (ESP32-S3, 2x18 pinos).\n2. Fonte externa 5V (J1 + C1 100uF) alimenta Heltec V3 (pino 2), 2x Modulos Rele 2 Canais (J2, J5), Servo (J3), DHT11 4P (J4) e barramento 5V COM (J6).\n3. TODOS os terminais GND (Fonte J1, C1, Heltec pinos 1/19, Reles J2/J5, Servo J3, DHT11 J4, LDR R2, LEDs D1/D2, Buzzer BZ1, Ventoinha J8 e 3 LEDs J9-J11) sao interligados em GND COMUM.\n4. Modulos Rele 2 Canais: J2 = Mod.1 (D1 Ventoinha P47, D2 Cultivo P48); J5 = Mod.2 (D1 Irrigacao P33, D2 Aquecedor P34). Servo (J3, 3 pinos): 1=GND, 2=5V (VCC), 3=GPIO6 (SINAL). DHT11 (J4, 4 pinos): 1=5V, 2=GPIO5, 3=NC, 4=GND.\n5. Cargas chaveadas pelos reles: J6 fornece +5V aos bornes COM; J7 recebe os retornos NA; J8 conecta a Ventoinha 5V; J9-J11 (+ R5-R7 1k) conectam os 3 LEDs de saida.\nAutores / Equipe: Projeto Final IoT UNIFESP | Revisao: Rev 3.1 | Data: Dezembro/2026"
 		(exclude_from_sim no)
 		(at 25.40 226.06 0)
 		(effects

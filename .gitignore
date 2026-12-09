@@ -1,0 +1,5 @@
+# KiCad temporary lock and local history files
+pci_hardware/kicad/.history/
+~*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak

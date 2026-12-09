@@ -10,12 +10,11 @@
 | 4 | 2 | Módulo Relé 2 Canais 5V (2x Conectores `PinHeader 1x04` 2.54 mm) | `J2`, `J5` | `J2` (Mód. 1): `5V`, `D2=GPIO 48` (Iluminação), `D1=GPIO 47` (Ventoinha), `GND`; `J5` (Mód. 2): `5V`, `D2=GPIO 34` (Aquecedor), `D1=GPIO 33` (Irrigação), `GND` |
 | 5 | 2 | Barras de Pinos `1x04` (Passo 2.54 mm) — Potência dos Relés (`COM` / `NA`) | `J6`, `J7` | `J6`: fornece `+5V` aos 4 terminais `COM` dos 2 módulos relé; `J7`: recebe os 4 retornos chaveados `NA` (`NA1`–`NA4`) |
 | 6 | 3 | Barras de Pinos `1x02` (Passo 2.54 mm) — Saídas dos 3 LEDs dos Relés | `J9`, `J10`, `J11` | `J9`: **LED Cultivo** (`NA2` + `R5` / `GND`); `J10`: **LED Irrigação** (`NA3` + `R6` / `GND`); `J11`: **LED Aquecedor** (`NA4` + `R7` / `GND`) |
-| 7 | 1 | Servomotor da Persiana (Conector `1x03` 2.54 mm) | `J3` | Alimentado em `+5V` / `GND` comum e controlado via PWM no `GPIO 6` (`SERVO_P6`) |
+| 7 | 1 | Servomotor da Persiana (Conector `1x03` 2.54 mm) | `J3` | Ordem física padrão do conector: **`1: GND` comum, `2: +5V` (`VCC` no pino central), `3: GPIO 6` (`SERVO_P6` / `SINAL`)** |
 | 8 | 1 | Sensor de Temperatura e Umidade DHT11 — 4 Pinos (Conector `1x04` 2.54 mm) | `J4` | De baixo para cima: `1: 5V`, `2: GPIO 5 (DHT11_P5)`, `3: Vazio (NC)`, `4: GND` comum |
 | 9 | 1 | Fotoresistor LDR 5mm | `R1` | Ligado entre `+3V3` e o pino analógico `GPIO 4` (`LDR_P4`) |
 | 10 | 1 | Resistor 10 kΩ (1/4 W Axial THT) | `R2` | Divisor de tensão do LDR entre `GPIO 4` (`LDR_P4`) e `GND` comum |
-| 11 | 2 | Resistores 1 kΩ (1/4 W Axial THT) | `R3`, `R4` | Limitadores de corrente dos LEDs de status local (`GPIO 41` e `GPIO 40`) |
-| 12 | 3 | Resistores 330 Ω (1/4 W Axial THT) | `R5`, `R6`, `R7` | Limitadores de corrente dos 3 LEDs acionados pelas saídas `NA` (5V) dos relés (`J9`, `J10`, `J11`) |
+| 11 | 5 | Resistores 1 kΩ (1/4 W Axial THT) | `R3`, `R4`, `R5`, `R6`, `R7` | Limitadores de corrente dos 2 LEDs de status local (`GPIO 41` e `GPIO 40`) e dos 3 LEDs das saídas `NA` (5V) dos relés (`J9`, `J10`, `J11`) |
 | 13 | 2 | LEDs Difusos 5mm (Verde e Vermelho — Status Local na PCI) | `D1`, `D2` | `D1` (Verde — Status Normal no `GPIO 41`) e `D2` (Vermelho — Alarme Crítico no `GPIO 40`) |
 | 14 | 3 | LEDs Difusos 5mm (Branco, Azul e Vermelho — Cargas das Saídas dos Relés) | Conectados em `J9`–`J11` | Simulação/carga dos canais de Iluminação (`J9`), Irrigação (`J10`) e Aquecimento (`J11`), todos com catodo no `GND` comum |
 | 15 | 1 | Buzzer Ativo 5V / 3.3V (Passo 7.6 mm) | `BZ1` | Alarme sonoro local conectado entre `GPIO 42` (`BUZZER_P42`) e `GND` comum |

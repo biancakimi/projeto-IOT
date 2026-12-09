@@ -125,16 +125,16 @@ O circuito do Nó Estufa foi dimensionado para a placa **Heltec WiFi LoRa 32 V3 
 | **Botão PRG / BOOT** | `GPIO 0` | Entrada com Pull-up | Alterna manualmente entre modo AUTO e MANUAL na bancada |
 | **Sensor LDR (Luminosidade)** | `GPIO 4` | Entrada Analógica (ADC1) | Divisor de tensão com resistor de $10\text{ k}\Omega$ para medição de luz (%) |
 | **Sensor DHT11 (Temp. e Umidade — `J4` 4 Pinos)** | `GPIO 5` | Digital One-Wire | Conector `1x04` (de baixo para cima: `5V`, `GPIO 5`, `Vazio/NC`, `GND` comum) |
-| **Servomotor da Persiana** | `GPIO 6` | Saída PWM (50 Hz) | Controle do ângulo das aletas da persiana ($0^\circ$ a $180^\circ$) |
+| **Servomotor da Persiana (`J3` 3 Pinos)** | `GPIO 6` | Saída PWM (50 Hz) | Conector `1x03` na ordem padrão **`1: GND, 2: 5V (VCC), 3: GPIO 6 (SINAL)`** ($0^\circ$ a $180^\circ$) |
 | **Módulo Relé 1 (`D1 / IN1` — `J2`) — Ventoinha 5V** | `GPIO 47` | Saída Digital | Aciona a **Ventoinha 5V** (borne `J8`, contato `NA1` + `GND` comum) |
-| **Módulo Relé 1 (`D2 / IN2` — `J2`) — LED Iluminação** | `GPIO 48` | Saída Digital | Aciona o **LED de Cultivo** (conector `J9` + `R5 330 Ω`, contato `NA2` + `GND` comum) |
-| **Módulo Relé 2 (`D1 / IN1` — `J5`) — LED Irrigação** | `GPIO 33` | Saída Digital | Aciona o **LED de Irrigação** (conector `J10` + `R6 330 Ω`, contato `NA3` + `GND` comum) |
-| **Módulo Relé 2 (`D2 / IN2` — `J5`) — LED Aquecedor** | `GPIO 34` | Saída Digital | Aciona o **LED de Aquecimento** (conector `J11` + `R7 330 Ω`, contato `NA4` + `GND` comum) |
+| **Módulo Relé 1 (`D2 / IN2` — `J2`) — LED Iluminação** | `GPIO 48` | Saída Digital | Aciona o **LED de Cultivo** (conector `J9` + `R5 1 kΩ`, contato `NA2` + `GND` comum) |
+| **Módulo Relé 2 (`D1 / IN1` — `J5`) — LED Irrigação** | `GPIO 33` | Saída Digital | Aciona o **LED de Irrigação** (conector `J10` + `R6 1 kΩ`, contato `NA3` + `GND` comum) |
+| **Módulo Relé 2 (`D2 / IN2` — `J5`) — LED Aquecedor** | `GPIO 34` | Saída Digital | Aciona o **LED de Aquecimento** (conector `J11` + `R7 1 kΩ`, contato `NA4` + `GND` comum) |
 | **Buzzer de Alerta** | `GPIO 42` | Saída Digital | Alarme sonoro local de emergência e movimentação |
 | **LED Status Verde** | `GPIO 41` | Saída Digital | Indicação visual de operação normal (`R3 1 kΩ`) |
 | **LED Status Vermelho** | `GPIO 40` | Saída Digital | Indicação visual de alarme crítico (`R4 1 kΩ`) |
 
-> **Nota de Alimentação dos 2 Módulos Relé, Cargas e GND Comum:** Na PCI (Rev 3.1), todos os terminais `GND` (Fonte `J1`, `C1`, Heltec `U1` pinos 1 e 19, Relés `J2` e `J5`, Servo `J3`, DHT11 `J4`, LDR `R2`, LEDs status `D1`/`D2`, Buzzer `BZ1`, Ventoinha `J8` e os 3 LEDs de saída `J9`–`J11`) são interligados em **GND comum** via barramento explícito e plano terra contínuo. O conector **`J6` (`5V_COM_Reles`)** alimenta em `+5V` os 4 bornes `COM` dos 2 módulos relé, e o conector **`J7` (`Retorno_NA_Reles`)** recebe os 4 contatos `NA` de volta na placa para acionar a Ventoinha (`J8`) e os 3 LEDs de saída (`J9`–`J11` via `R5`–`R7` de `330 Ω`).
+> **Nota de Alimentação dos 2 Módulos Relé, Cargas e GND Comum:** Na PCI (Rev 3.1), todos os terminais `GND` (Fonte `J1`, `C1`, Heltec `U1` pinos 1 e 19, Relés `J2` e `J5`, Servo `J3`, DHT11 `J4`, LDR `R2`, LEDs status `D1`/`D2`, Buzzer `BZ1`, Ventoinha `J8` e os 3 LEDs de saída `J9`–`J11`) são interligados em **GND comum** via barramento explícito e plano terra contínuo. O conector **`J6` (`5V_COM_Reles`)** alimenta em `+5V` os 4 bornes `COM` dos 2 módulos relé, e o conector **`J7` (`Retorno_NA_Reles`)** recebe os 4 contatos `NA` de volta na placa para acionar a Ventoinha (`J8`) e os 3 LEDs de saída (`J9`–`J11` via `R5`–`R7` de `1 kΩ`).
 
 ---
 
@@ -208,8 +208,9 @@ projeto-IOT/
 ├── encapsulamento_3d/
 │   └── README.md                       # Modelos 3D (.STL) do encapsulamento
 ├── docs/
-│   └── evidencias/
-│       └── README.md                   # Fotos e vídeos de validação
+│   ├── README.md                       # Documentação visual e evidências
+│   ├── esquematico_protoboard_estufa.png
+│   └── esquematico_protoboard_relatorio.png
 ├── scripts/
 │   └── configure-branch-protection.ps1 # Script para ativar hooks e proteção de branch
 ├── package.json                        # Dependências da API Serverless (@neondatabase/serverless)
